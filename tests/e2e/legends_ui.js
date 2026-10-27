@@ -3,13 +3,13 @@
 // script side, so SQ.call is intercepted to see what the buttons would send. ES5 only.
 // Passing run: "header module" has EIMO buttons; clicking repair/salvage records eimo_onRatioRepairButtonClicked /
 // eimo_onRatioSalvageButtonClicked; "profit layer" is display-block with label 42.
-ClaudeProbe.run = function ()
+BbProbe.run = function ()
 {
 	var report = function (_key, _fn)
 	{
 		var v;
 		try { v = _fn(); } catch (e) { v = 'ERROR: ' + e; }
-		ClaudeProbe.send(_key, '' + v);
+		BbProbe.send(_key, '' + v);
 	};
 
 	report('screen', function () { return typeof Screens.WorldCharacterScreen; });
@@ -58,5 +58,5 @@ ClaudeProbe.run = function ()
 		parent.remove();
 		return ret;
 	});
-	ClaudeProbe.done();
+	BbProbe.done();
 };

@@ -1,6 +1,6 @@
 // UI half of legends_live.nut: in the open character screen, reads each stash slot's EIMO repair profit and Legends
 // repair/salvage icon, clicks EIMO's ratio repair button, reads again, clicks the salvage button, reads again. ES5 only.
-ClaudeProbe.run = function ()
+BbProbe.run = function ()
 {
 	var slots = function ()
 	{
@@ -22,26 +22,26 @@ ClaudeProbe.run = function ()
 	var click = function (_cls)
 	{
 		var button = $('.EIMO-character-screen-buttons .l-button.' + _cls + ' > .ui-control');
-		ClaudeProbe.send('click ' + _cls, 'buttons found ' + button.length + ', container visible ' + $('.EIMO-character-screen-buttons').hasClass('opacity-full'));
+		BbProbe.send('click ' + _cls, 'buttons found ' + button.length + ', container visible ' + $('.EIMO-character-screen-buttons').hasClass('opacity-full'));
 		button.click();
 	};
 
 	setTimeout(function ()
 	{
-		ClaudeProbe.send('slots before', slots());
+		BbProbe.send('slots before', slots());
 		click('repair');
 	}, 6000);
 	setTimeout(function ()
 	{
-		ClaudeProbe.send('slots after repair', slots());
+		BbProbe.send('slots after repair', slots());
 		click('salvage');
 	}, 11000);
 	setTimeout(function ()
 	{
-		ClaudeProbe.send('slots after salvage', slots());
+		BbProbe.send('slots after salvage', slots());
 	}, 16000);
 	setTimeout(function ()
 	{
-		ClaudeProbe.done();
+		BbProbe.done();
 	}, 17000);
 };
