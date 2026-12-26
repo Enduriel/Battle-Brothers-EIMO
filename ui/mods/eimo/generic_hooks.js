@@ -73,26 +73,20 @@ EIMO.Generic.isUpdateNecessary = function(_cache, _forSale, _favorite, _idFavori
 EIMO.Generic.updateSlotItem = function(_slot, _item)
 {
 	var cache = _slot.data('eimo');
+	var visibility = MSU.getSettingValue(EIMO.ID, EIMO.VisibilityLevelID);
 	var updateNecessary = EIMO.Generic.isUpdateNecessary(cache, _item.eimo_forSale, _item.eimo_favorite, _item.eimo_idFavorite, _item.eimo_repairProfit);
+	// Slots can outlive a change of the setting
+	updateNecessary = updateNecessary || cache.visibility != visibility;
+	cache.visibility = visibility;
 	_slot.data('eimo', cache);
 	if (!updateNecessary) {
 		return;
 	}
-	switch (MSU.getSettingValue(EIMO.ID, EIMO.VisibilityLevelID))
-	{
-		case "Reduced":
-			EIMO.Generic.setForSaleImageVisible(_slot, _item.eimo_forSale);
-			EIMO.Generic.setFavoriteIDImageVisible(_slot, _item.eimo_idFavorite);
-			EIMO.Generic.setFavoriteImageVisible(_slot, _item.eimo_favorite);
-			break;
-		case "None":
-			break;
-		case "Normal": default:
-			EIMO.Generic.setForSaleImageVisible(_slot, _item.eimo_forSale);
-			EIMO.Generic.setFavoriteIDImageVisible(_slot, _item.eimo_idFavorite);
-			EIMO.Generic.setFavoriteImageVisible(_slot, _item.eimo_favorite);
-			EIMO.Generic.setRepairProfitVisible(_slot, _item.eimo_repairProfit, _item['amountColor'])
-	}
+	var isVisible = visibility != "None";
+	EIMO.Generic.setForSaleImageVisible(_slot, isVisible && _item.eimo_forSale);
+	EIMO.Generic.setFavoriteIDImageVisible(_slot, isVisible && _item.eimo_idFavorite);
+	EIMO.Generic.setFavoriteImageVisible(_slot, isVisible && _item.eimo_favorite);
+	EIMO.Generic.setRepairProfitVisible(_slot, visibility == "Full" ? _item.eimo_repairProfit : 0, _item['amountColor']);
 }
 
 EIMO.Generic.selectivelyUpdateItemList = function( _itemSlots, _itemsData )
